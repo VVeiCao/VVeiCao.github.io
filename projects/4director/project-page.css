@@ -64,11 +64,13 @@ body {
 
 /* Venue line under the title. */
 .publication-venue {
-  margin: -8px 0 20px;
+  margin: -4px 0 24px;
   font-family: "Google Sans", "Noto Sans", sans-serif;
-  font-size: clamp(19px, 2vw, 24px);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .publication-venue a {
