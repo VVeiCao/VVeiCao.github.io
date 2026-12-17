@@ -62,6 +62,24 @@ body {
   line-height: 1.2;
 }
 
+/* Venue line under the title. */
+.publication-venue {
+  margin: -8px 0 20px;
+  font-family: "Google Sans", "Noto Sans", sans-serif;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.publication-venue a {
+  color: #17181a;
+  text-decoration: none;
+}
+
+.publication-venue a:hover {
+  text-decoration: underline;
+}
+
 .publication-authors {
   color: #575c69;
   font-family: "Google Sans", "Noto Sans", sans-serif;
