@@ -358,6 +358,18 @@
     display: block;
   }
 
+  /* Benchmark Reliability (2026-12-19, arXiv version): user-study table | real multi-view chart, as Sec. 6 of the paper */
+  #reliability .rel-top { align-items: start; margin-bottom: 0; }
+  #reliability h3 { margin: 0 0 6px; font: 700 1.2rem/1.3 'Google Sans', 'Noto Sans', sans-serif; color: var(--text); text-align: center; }
+  #reliability .rel-p { margin: 0 auto 18px; max-width: 560px; font-size: 0.95rem; line-height: 1.55; color: var(--text-dim); text-align: center; text-wrap: balance; }
+  #reliability .motiv-table { min-width: 0; }
+  #reliability .motiv-table thead th { white-space: normal; }
+  #reliability .motiv-table thead th em { text-transform: none; }  /* keep r and rho lower case */
+  #reliability .motiv-table td.col-metric { font-size: 1.05rem; }
+  #reliability .metric-note { text-align: center; }
+  #reliability .rel-chart img { max-width: 520px; }
+  #reliability .rel-chart figcaption { text-align: center; }
+
   /* Motivation results table (laid out at full container-wide width, no scroll) */
   .motiv-table-wrap {
     width: 100%;
@@ -1962,6 +1974,46 @@
     tabs.forEach(t => t.addEventListener('click', () => activate(t.dataset.case)));
   })();
 </script>
+
+<section id="reliability">
+  <div class="container">
+    <h2 class="section-title">Benchmark Reliability</h2>
+    <p class="section-desc"><strong>RetakeBench agrees with human judgment and with a real camera.</strong> A blind user study and real multi-view video.</p>
+
+    <div class="rel-top">
+      <div>
+        <h3>User study</h3>
+        <p class="rel-p">Twenty raters judge the seven anonymized methods on 30 random cases as correct, partly correct, or wrong.</p>
+        <div class="motiv-table-wrap">
+        <table class="motiv-table">
+          <colgroup><col style="width:28%"><col><col><col><col></colgroup>
+          <thead>
+            <tr>
+              <th rowspan="2">Ranking</th>
+              <th class="group" colspan="2">Human rating of the top-ranked video</th>
+              <th class="group" colspan="2">Method ranking</th>
+            </tr>
+            <tr><th>Correct&nbsp;&uarr;</th><th>Wrong&nbsp;&darr;</th><th><em>r</em>&nbsp;&uarr;</th><th><em>&rho;</em>&nbsp;&uarr;</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-method">Traditional</td><td class="col-metric">10</td><td class="col-metric">8</td><td class="col-metric">0.15</td><td class="col-metric">&minus;0.11</td></tr>
+            <tr><td class="col-method">RetakeBench</td><td class="col-metric best">26</td><td class="col-metric best">0</td><td class="col-metric best">0.93</td><td class="col-metric best">0.86</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="metric-note">Each ranking orders the seven methods of a case by their mean rank over ten CLIP and VBench columns (traditional) or the RetakeBench metrics. <em>r</em> and <em>&rho;</em> correlate each method's mean rank with its mean rating.</p>
+      </div>
+      <div>
+        <h3>Real multi-view video</h3>
+        <p class="rel-p">On PFERD, a real camera films the target view. Every generated video is scored against our pseudo ground truth and against the real footage.</p>
+        <figure class="rel-chart">
+          <img src="web_assets/reliability/scores.png" alt="Scatter of the seven method means: score against our pseudo ground-truth mask versus score against the real reference, all near the diagonal, ranks 1 to 7 identical" loading="lazy">
+          <figcaption>Mean hold-frame <em>R&middot;cMaskIoU</em> of each method over 50 cases; numbers are ranks.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="data">
   <div class="container-wide">
