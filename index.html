@@ -10,8 +10,8 @@
           if (flag === '1') localStorage.setItem('notrack', '1');
           if (flag === '0') localStorage.removeItem('notrack');
           off = localStorage.getItem('notrack') === '1';
+          if (off) localStorage.setItem('hv-notrack', '1'); // same choice for Dropby, which also shows it in the title
         } catch (e) {}
-        if (flag === '1' || flag === '0') document.title = (off ? '[Not tracked] ' : '[Tracked] ') + document.title;
         if (off) return;
         var s = document.createElement('script');
         s.async = true;
@@ -689,10 +689,10 @@
   </table>
   
   <div id="footer1" style="text-align: center; margin-top: 20px;">
-    
+    <a href="https://dropby-home.dave-caowei.workers.dev/" target="_blank" rel="noopener nofollow" aria-label="Visitor map" style="display: block; color: #333; max-width: 520px; margin: 0 auto 16px;"><div id="dropby-map"></div></a>
     <div>
       <small>
-        <a href="https://datastudio.google.com/reporting/41795af4-d4b0-49e6-83a7-e5eef9551543/page/Kg3FG" target="_blank" rel="noopener nofollow" tabindex="-1" style="color: inherit; text-decoration: none; cursor: text;">Thanks</a> for the <a href="https://github.com/jonbarron/jonbarron_website" target="_blank">template</a>.
+        Thanks for the <a href="https://github.com/jonbarron/jonbarron_website" target="_blank">template</a>.
       </small>
     </div>
   </div>
@@ -700,5 +700,6 @@
         </td>
       </tr>
     </table>
+    <script defer src="https://dropby-home.dave-caowei.workers.dev/t.js"></script>
   </body>
 </html>
