@@ -2,7 +2,23 @@
 <html lang="en">
   <head>
     <!-- Google tag (Google Analytics: Personal Homepage / vveicao.github.io) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KH5CG2K6"></script>
+    <script>
+      // Skip analytics in my own browsers: open /?notrack=1 once to opt out, /?notrack=0 to undo.
+      (function () {
+        var flag = new URLSearchParams(location.search).get('notrack'), off = flag === '1';
+        try {
+          if (flag === '1') localStorage.setItem('notrack', '1');
+          if (flag === '0') localStorage.removeItem('notrack');
+          off = localStorage.getItem('notrack') === '1';
+        } catch (e) {}
+        if (flag === '1' || flag === '0') document.title = (off ? '[Not tracked] ' : '[Tracked] ') + document.title;
+        if (off) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KH5CG2K6';
+        document.head.appendChild(s);
+      })();
+    </script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -676,7 +692,7 @@
     
     <div>
       <small>
-        <a href="https://analytics.google.com/analytics/web/#/a381779045p571404887/reports/intelligenthome" target="_blank" rel="noopener nofollow" tabindex="-1" style="color: inherit; text-decoration: none; cursor: text;">Thanks</a> for the <a href="https://github.com/jonbarron/jonbarron_website" target="_blank">template</a>.
+        <a href="https://datastudio.google.com/reporting/41795af4-d4b0-49e6-83a7-e5eef9551543/page/Kg3FG" target="_blank" rel="noopener nofollow" tabindex="-1" style="color: inherit; text-decoration: none; cursor: text;">Thanks</a> for the <a href="https://github.com/jonbarron/jonbarron_website" target="_blank">template</a>.
       </small>
     </div>
   </div>
